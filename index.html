@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Soul Service • 2025/12/27</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0a0f1e; --panel:#0e1530; --accent:#14f195; --pink:#ff2e88; --cyan:#00d4ff;
+      --text:#e9f0ff; --muted:#9bb0d3; --btn:#111a38;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px;
+      background: radial-gradient(1200px 600px at 20% 10%, #081027, #050914), var(--bg);
+      color:var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    .app{
+      width:100%; max-width:560px; border-radius:16px; overflow:hidden;
+      background:linear-gradient(180deg, rgba(14,21,48,0.9), rgba(10,15,30,0.9));
+      border:1px solid rgba(0,212,255,0.14);
+      box-shadow:0 20px 60px rgba(0,0,0,.55), inset 0 0 60px rgba(0,212,255,.08);
+    }
+    .header{
+      padding:18px;
+      border-bottom:1px solid rgba(0,212,255,0.12);
+      background:
+        radial-gradient(600px 120px at 80% -10%, rgba(255,46,136,.18), transparent 60%),
+        radial-gradient(600px 120px at 10% -10%, rgba(0,212,255,.18), transparent 60%);
+    }
+    .title{
+      font-weight:800;font-size:22px;color:#ff4ca2;
+      text-shadow:0 0 12px rgba(255,76,162,.45);
+    }
+    .grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px;
+    }
+    .card{
+      background:var(--panel);
+      border:1px solid rgba(20,241,149,.22);
+      border-radius:12px;padding:14px;
+      box-shadow:0 0 18px rgba(20,241,149,.35), inset 0 0 12px rgba(0,212,255,.25);
+    }
+    .label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+    .odd{
+      font-weight:800;font-size:24px;color:var(--accent);
+      text-shadow:0 0 10px rgba(20,241,149,.55);
+    }
+    .row{display:flex;justify-content:space-between;margin-top:10px}
+    .timeLabel{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .time{font-weight:700;color:#b9d6ff;font-size:14px}
+    .controls{padding:10px 16px 16px}
+    .btn{
+      width:100%;border:none;border-radius:12px;
+      padding:14px;font-weight:800;
+      background:linear-gradient(180deg, rgba(255,46,136,.9), rgba(255,46,136,.7));
+      color:#fff;letter-spacing:.06em;text-transform:uppercase;
+      box-shadow:0 0 22px rgba(255,46,136,.45);
+      cursor:pointer;
+    }
+    .btn[disabled]{opacity:.6;cursor:not-allowed}
+    .footer{
+      padding:10px 16px;
+      border-top:1px solid rgba(0,212,255,.12);
+      display:flex;justify-content:space-between;font-size:12px;color:#8fa9d9;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="title">Soul Service</div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="label">odd</div><div class="odd" id="odd1">x—</div><div class="row"><div class="timeLabel">time</div><div class="time" id="time1">—</div></div></div>
+    <div class="card"><div class="label">odd</div><div class="odd" id="odd2">x—</div><div class="row"><div class="timeLabel">time</div><div class="time" id="time2">—</div></div></div>
+    <div class="card"><div class="label">odd</div><div class="odd" id="odd3">x—</div><div class="row"><div class="timeLabel">time</div><div class="time" id="time3">—</div></div></div>
+    <div class="card"><div class="label">odd</div><div class="odd" id="odd4">x—</div><div class="row"><div class="timeLabel">time</div><div class="time" id="time4">—</div></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="generateBtn">Generate</button>
+  </div>
+
+  <div class="footer">
+    <span>v1.7 • Soul Service • 2025/12/27</span>
+    <span id="status">Ready</span>
+  </div>
+</div>
+
+<script>
+const rI=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const rF=(a,b)=> (Math.random()*(b-a)+a).toFixed(2);
+const fmt=t=>t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+
+let lock=0;
+
+function generate(){
+  if(Date.now()<lock)return;
+  const now=new Date();
+  let t=new Date(now);
+
+  const odds=[rF(3,6),rF(4,7),rF(5,8),rF(6,10)];
+  const gaps=[rI(3,6),rI(4,7),rI(5,8),rI(6,9)];
+
+  for(let i=1;i<=4;i++){
+    t.setMinutes(t.getMinutes()+gaps[i-1]);
+    document.getElementById('odd'+i).textContent='x'+odds[i-1];
+    document.getElementById('time'+i).textContent=fmt(t);
+  }
+
+  lock=t.getTime();
+  document.getElementById('status').textContent='Locked until last signal';
+  document.getElementById('generateBtn').disabled=true;
+
+  setTimeout(()=>{
+    document.getElementById('generateBtn').disabled=false;
+    document.getElementById('status').textContent='Ready';
+  },60000);
+}
+
+generate();
+document.getElementById('generateBtn').onclick=generate;
+console.log("Soul Service refreshed • 2025/12/27");
+</script>
+
+</body>
+</html>
